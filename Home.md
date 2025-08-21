@@ -9,4 +9,5 @@ palvelimista ja palveluista:
 
 **NGINX** on web-palvelu, joka toimii edustapalvelimena ja näkyy sekä internet-käyttäjille,että lähiverkon ja 
 langattoman verkon käyttäjilel. Djanggo-sovelluksen tietokanta on **postfreSQL**-tietokantapalvelu,jossa säilytetään
-sovelluksen muuttuvia tietoja. **Gunicorn** on web palvelu, joka luo WebSocket-yhteyden django-sovellukseen.
+sovelluksen muuttuvia tietoja. **Gunicorn** on web palvelu, joka luo yhteyden django-sovellukseen. käyttäjät
+muodostavat yhteyden NGINX-palvelimeen,joka ohjaa liikenteen Gunicornille
