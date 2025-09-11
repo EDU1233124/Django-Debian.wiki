@@ -28,7 +28,7 @@ Asenna git, jos ei ole:
 
 kloonaus 
 ```
-git clone https://github.com/EDU1233124/Django-Debian.wiki.git
+git clone https://github.com/dildorababaerova/varasto
 cd projekti
 ```
 # 🐍 3. Virtuaaliympäristön luonti
