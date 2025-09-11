@@ -45,7 +45,7 @@ Asenna riippuvuudet:
 ```
 pip install -r requirements.txt
 ```
-# 4. Migraatio (esim. Django)
+# 4.  Django
 ```
 python manage.py makemigrations
 python manage.py migrate
