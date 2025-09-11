@@ -1,4 +1,5 @@
 # Näissä ohjeissa kerrotaan miten asennetaan tarvittavat asiat vaihe vaiheelta
+ennen kuin teet muuta lisää itsesi sudo käuttäjäksi `su -` ja `usermod -aG sudo eetuk`
 
  # 1. Tietokannan luonti (PostgreSQL)
 Asenna PostgreSQL:
