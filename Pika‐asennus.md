@@ -63,3 +63,65 @@ Asenna Gunicorn:
 Testaa käynnistys:
 
 ``gunicorn --bind 127.0.0.1:8000  PikaAsennus.wsgi:application``
+
+# 7. Palveluiden automaattinen käynnistys (systemd-palvelu)
+
+Luo systemd-palvelutiedosto:
+
+``sudo nano /etc/systemd/system/gunicorn.service``
+Lisää nanon avulla seuraava sisältö
+```
+[Unit]
+Description=Gunicorn-palvelu
+After=network.target
+
+[Service]
+User=eetuk
+Group=www-data
+WorkingDirectory=/home/eetuk/projekti
+Environment="PATH=/home/eetuk/projekti/venv/bin"
+ExecStart=/home/eetuk/projekti/venv/bin/gunicorn --workers 3 --bind 127.0.0.1:8000 projektinimi.wsgi:application
+
+[Install]
+WantedBy=multi-user.target
+```
+Käynnistä ne seuraavilla komennoilla/komennolla
+```
+sudo systemctl daemon-reexec
+sudo systemctl daemon-reload
+sudo systemctl start gunicorn
+sudo systemctl enable gunicorn
+```
+# 8. NGINX-konfiguraatio
+
+Asenna NGINX:
+
+``sudo apt install nginx``
+
+
+Luo uusi konfiguraatiotiedosto:
+
+``sudo nano /etc/nginx/sites-available/projekti``
+jos sinulla on oma servu voit lisätä sen ``oma.domain.com`` tilalle
+```
+server {
+    listen 80;
+    server_name oma.domain.com;
+
+    location = /favicon.ico { access_log off; log_not_found off; }
+    location /static/ {
+        root /home/eetuk/projekti;
+    }
+
+    location / {
+        include proxy_params;
+        proxy_pass http://127.0.0.1:8000;
+    }
+}
+```
+Koeta aktivoida
+```
+sudo ln -s /etc/nginx/sites-available/projekti /etc/nginx/sites-enabled
+sudo nginx -t
+sudo systemctl restart nginx
+```
